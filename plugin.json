@@ -4,7 +4,7 @@
   "type": "thirdparty",
   "system": false,
   "description": "Automated accessibility audits, health scores and reports for fiCMS.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "autoload": {
     "psr-4": {
       "accessibility\\": "src/"
@@ -13,6 +13,10 @@
   "requires": [
     "ficms\\Ui\\Node::dialog",
     "ficms\\Runtime::check",
-    "ficms\\Assessment::resolutionUrl"
+    "ficms\\Assessment::resolutionUrl",
+    "reports\\Reports::scoreColor",
+    "reports\\Reports::delta",
+    "reports\\Reports::metrics",
+    "reports\\Reports::issueItem"
   ]
 }

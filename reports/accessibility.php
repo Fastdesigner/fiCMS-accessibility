@@ -31,9 +31,9 @@ foreach ($reports['recipients'] as $accessibility['email'] => $accessibility['va
 		['feature'=>'lead','data'=>['titlekey'=>'_reports_accessibility','title'=>'','desckey'=>'_reports_accessibility_description','text'=>'','hasassess'=>'','assess'=>[]]],
 		['feature'=>'score','data'=>[
 			'titlekey'=>'','title'=>'','desckey'=>'',
-			'value'=>(string) $accessibility['value_score'],'color'=>reports__score_color($accessibility['value_score']),'labelkey'=>'_accessibility_score',
-			'delta'=>($accessibility['previous_score'] !== false) ? reports__delta($accessibility['value_score'],$accessibility['previous_score']) : '',
-			'metric'=>reports__metrics(\accessibility\Overview::metrics($accessibility['overview'],$accessibility['lang']),($accessibility['previous_score'] !== false) ? \accessibility\Overview::metrics($accessibility['previous'],$accessibility['lang']) : [])
+			'value'=>(string) $accessibility['value_score'],'color'=>\reports\Reports::scoreColor($accessibility['value_score']),'labelkey'=>'_accessibility_score',
+			'delta'=>($accessibility['previous_score'] !== false) ? \reports\Reports::delta($accessibility['value_score'],$accessibility['previous_score']) : '',
+			'metric'=>\reports\Reports::metrics(\accessibility\Overview::metrics($accessibility['overview'],$accessibility['lang']),($accessibility['previous_score'] !== false) ? \accessibility\Overview::metrics($accessibility['previous'],$accessibility['lang']) : [])
 		]]
 	];
 
@@ -71,7 +71,7 @@ foreach ($reports['recipients'] as $accessibility['email'] => $accessibility['va
 			'name'=>$accessibility['page']['label'],
 			'width'=>$accessibility['page']['value'],
 			'rest'=>100 - $accessibility['page']['value'],
-			'color'=>reports__score_color($accessibility['page']['value']),
+			'color'=>\reports\Reports::scoreColor($accessibility['page']['value']),
 			'num'=>$accessibility['page']['value'].'%',
 			'sub'=>''
 		];
@@ -80,7 +80,7 @@ foreach ($reports['recipients'] as $accessibility['email'] => $accessibility['va
 
 	foreach ($accessibility['notify_types'] as $accessibility['severity']) foreach ($accessibility['overview']['findings'][$accessibility['severity']] as $accessibility['rule'] => $accessibility['entries']) {
 		$accessibility['items'] = [];
-		foreach ($accessibility['entries'] as $accessibility['entry']) $accessibility['items'][] = reports__issue_item($accessibility['lang'],$accessibility['rule'],$accessibility['entry']);
+		foreach ($accessibility['entries'] as $accessibility['entry']) $accessibility['items'][] = \reports\Reports::issueItem($accessibility['lang'],(string) $accessibility['rule'],is_array($accessibility['entry']) ? $accessibility['entry'] : []);
 		$accessibility['list'][] = ['feature'=>'issue','data'=>[
 			'border'=>$accessibility['severity'] === 'error' ? '#c62828' : '#f57c00',
 			'titlekey'=>$accessibility['rule'].'_headline','desckey'=>$accessibility['rule'],'item'=>$accessibility['items']
