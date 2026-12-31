@@ -43,10 +43,10 @@ if ($accessibility['ui']->assessmentFindings($accessibility['findings'],$accessi
 	$user['language'],
 	$accessibility['assessment']['count'] > 0 ? '_accessibility_resolve_no_findings' : '_accessibility_no_results_yet'
 ));
-$accessibility['overview_tab']->text('summary',language__get_parsed($user['language'],'_accessibility_summary',[
+$accessibility['overview_tab']->text('summary',\ficms\Languages::ui($user['language'],'_accessibility_summary',[
 	'pages'=>$accessibility['assessment']['count'],
 	'last'=>$accessibility['assessment']['last'] ? format__date_relative($accessibility['assessment']['last']) : '-'
-]),['id'=>$settings['key'].'Summary','html'=>true]);
+]),['id'=>$settings['key'].'Summary']);
 if ($accessibility['assessment']['count'] > 0) $accessibility['overview_tab']->button('reaudit-button',[
 	'label'=>language__get($user['language'],'_accessibility_reaudit_button'),
 	'action'=>'request_reaudit'
